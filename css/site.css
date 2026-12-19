@@ -290,10 +290,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .details b { display: block; font-size: .875rem; color: var(--ink-soft); font-weight: 500; }
 
 /* Closing panel */
-.cta { background: var(--red); color: #fff; position: relative; overflow: hidden; padding: clamp(48px, 8vw, 120px) clamp(26px, 6vw, 96px); margin-bottom: clamp(8px, 1.5vw, 20px); }
+.cta { background: var(--ink); color: #fff; position: relative; overflow: hidden; padding: clamp(48px, 8vw, 120px) clamp(26px, 6vw, 96px); margin-bottom: clamp(8px, 1.5vw, 20px); }
 .cta h2 { font-size: clamp(2.4rem, 5.6vw, 5rem); max-width: 12ch; position: relative; }
 .cta p { margin-top: 22px; max-width: 40ch; font-size: 1.15rem; position: relative; }
 .cta .btn { margin-top: 36px; position: relative; }
+.cta .btn-white:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.cta p { color: rgba(255, 255, 255, .82); }
 .cta-art { position: absolute; right: clamp(20px, 6vw, 110px); top: 50%; width: min(40%, 500px); transform: translateY(-50%) rotate(-2deg); pointer-events: none; }
 .cta-art .sk-shape { stroke-width: 3; }
 @media (max-width: 860px) { .cta-art { position: static; transform: none; width: min(100%, 360px); margin-bottom: 30px; } }

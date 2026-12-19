@@ -17,6 +17,25 @@
     });
   }
 
+  // Drawings sketch themselves in when they scroll into view.
+  var motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionOk && 'IntersectionObserver' in window) {
+    var drawings = document.querySelectorAll('.draw');
+    drawings.forEach(function (svg) {
+      svg.querySelectorAll('.sk-shape > *').forEach(function (el, i) {
+        el.setAttribute('pathLength', '1');
+        el.style.transitionDelay = Math.min(i * 70, 900) + 'ms';
+      });
+    });
+    document.documentElement.classList.add('anim');
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('in'); seen.unobserve(entry.target); }
+      });
+    }, { threshold: 0.25 });
+    drawings.forEach(function (svg) { seen.observe(svg); });
+  }
+
   // Mobile menu
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('nav');
